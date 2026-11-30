@@ -253,6 +253,26 @@ function setupScene() {
 
 /* ------------------------------------------------------- life cycle */
 
+/** The letters of the wrong address burst out of the egg like felt confetti. */
+function spillLetters() {
+  if (calm()) return;
+  const letters = Array.from(genes.path.replace(/\//g, '')).filter((ch) => ch.trim()).slice(0, 18);
+  const felts = [genes.colors.body.base, genes.colors.second.base, genes.colors.accent.base, art.INK.cream];
+  letters.forEach((ch, i) => {
+    const spread = letters.length > 1 ? i / (letters.length - 1) - 0.5 : 0;
+    const angle = -Math.PI / 2 + spread * 2.6;
+    const dist = 80 + ((i * 37) % 50);
+    const style = [
+      `--dx:${(Math.cos(angle) * dist).toFixed(1)}px`,
+      `--dy:${(Math.sin(angle) * dist).toFixed(1)}px`,
+      `--r:${(((i * 53) % 90) - 45).toFixed(0)}deg`,
+      `animation-delay:${(i * 0.025).toFixed(3)}s`,
+      `fill:${felts[i % felts.length]}`
+    ].join(';');
+    fx(art.el('text', { x: 200, y: 200, 'text-anchor': 'middle', 'font-size': 17, class: 'spill', style }, ch), 1900);
+  });
+}
+
 async function hatch() {
   state.busy = true;
   sound.tune(genes.melody.slice(0, 3), 0.12);
@@ -260,6 +280,7 @@ async function hatch() {
     current.node.classList.add('cracking');
     current.node.querySelector('.wobble')?.append(art.makeCrack());
     await wait(750);
+    spillLetters();
   }
   const typillar = art.makeTypillar(genes, { hat: true, scarf });
   mouth = typillar.mouth;

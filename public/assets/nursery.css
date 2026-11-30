@@ -276,6 +276,12 @@ html.night #creature, html.night .flock { filter: drop-shadow(0 0 6px rgba(255, 
 .fx-heart { animation: float-up 1.8s ease-out forwards; }
 .fx-spark { animation: spark .9s ease-out forwards; }
 .bubble { animation: pop-in .35s cubic-bezier(.3, 1.6, .5, 1) both; }
+.spill {
+  font-family: ui-rounded, "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; font-weight: 900;
+  stroke: #3B2340; stroke-width: 3.5px; paint-order: stroke; stroke-linejoin: round;
+  transform-box: fill-box; transform-origin: center;
+  animation: spill 1.8s cubic-bezier(.2, .8, .4, 1) both;
+}
 .rays { animation: spin 40s linear infinite; }
 .drift { animation: drift 26s ease-in-out infinite alternate; }
 .twinkle { animation: twinkle 2.2s ease-in-out infinite alternate; }
@@ -297,6 +303,12 @@ html.night #creature, html.night .flock { filter: drop-shadow(0 0 6px rgba(255, 
 @keyframes munch { to { transform: scale(0) rotate(30deg); opacity: 0 } }
 @keyframes float-up { 0% { transform: translateY(0) scale(.5); opacity: 0 } 15% { opacity: 1 } 100% { transform: translateY(-46px) scale(1.15); opacity: 0 } }
 @keyframes spark { 0% { transform: scale(.2) rotate(0); opacity: 1 } 100% { transform: scale(1.4) rotate(90deg); opacity: 0 } }
+@keyframes spill {
+  0% { transform: translate(0, 0) scale(.3); opacity: 0 }
+  12% { opacity: 1 }
+  55% { transform: translate(var(--dx), var(--dy)) rotate(var(--r)) scale(1.1); opacity: 1 }
+  100% { transform: translate(var(--dx), calc(var(--dy) + 46px)) rotate(var(--r)) scale(.9); opacity: 0 }
+}
 @keyframes spin { to { transform: rotate(360deg) } }
 @keyframes drift { to { transform: translateX(24px) } }
 @keyframes twinkle { from { opacity: .35 } to { opacity: 1 } }
