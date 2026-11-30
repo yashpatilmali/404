@@ -118,8 +118,10 @@ function face({ eyes = [-4, 9], eyeY = -3, eyeRx = 5.6, eyeRy = 6.6, pupil = 3.6
   for (const ex of eyes) {
     f.append(el('g', { class: 'eye' }, [
       el('ellipse', { cx: ex, cy: eyeY, rx: eyeRx, ry: eyeRy, fill: '#fff', stroke: INK.plum, 'stroke-width': 1.1 }),
-      el('circle', { cx: r1(ex + pupil * 0.3), cy: r1(eyeY + pupil * 0.25), r: pupil, fill: INK.plum }),
-      el('circle', { cx: r1(ex - pupil * 0.1), cy: r1(eyeY - pupil * 0.4), r: r1(pupil * 0.4), fill: '#fff' })
+      el('g', { class: 'pupil', 'data-reach': r1(Math.min(eyeRx, eyeRy) - pupil) }, [
+        el('circle', { cx: r1(ex + pupil * 0.3), cy: r1(eyeY + pupil * 0.25), r: pupil, fill: INK.plum }),
+        el('circle', { cx: r1(ex - pupil * 0.1), cy: r1(eyeY - pupil * 0.4), r: r1(pupil * 0.4), fill: '#fff' })
+      ])
     ]));
   }
   for (const [cx, cy] of cheeks) f.append(el('ellipse', { class: 'cheek', cx, cy, rx: cheek[0], ry: cheek[1], fill: INK.coral, opacity: 0.6 }));

@@ -189,9 +189,28 @@ function fx(node, life = 1800) {
 }
 
 function bubble(text) {
-  const box = current.grow.getBBox();
+  let box = { x: -30, y: -90, width: 60 };
+  try {
+    box = current.grow.getBBox();
+  } catch {
+    /* not rendered yet: use a default spot */
+  }
   const scale = (parseFloat(current.grow.style.transform.replace(/[^\d.]/g, '')) || 1) * art.CREATURE_SCALE;
   fx(art.makeBubble(200 + (box.x + box.width * 0.75) * scale, Math.max(34, 250 + box.y * scale - 4), text), 1400);
+}
+
+/** The creature's eyes follow the pointer around the stage. */
+function lookAt(event) {
+  if (calm()) return;
+  const rect = $('scene').getBoundingClientRect();
+  const x = ((event.clientX - rect.left) / rect.width) * 400;
+  const y = ((event.clientY - rect.top) / rect.height) * 300;
+  scene.creature.querySelectorAll('.pupil').forEach((pupil) => {
+    const reach = Number(pupil.dataset.reach) || 1.5;
+    const dx = Math.max(-1, Math.min(1, (x - 200) / 90)) * reach;
+    const dy = Math.max(-1, Math.min(1, (y - 190) / 90)) * reach;
+    pupil.setAttribute('transform', `translate(${dx.toFixed(2)} ${dy.toFixed(2)})`);
+  });
 }
 
 function renderFlock() {
@@ -583,6 +602,7 @@ function init() {
   $('act').addEventListener('click', onAct);
   $('sun').addEventListener('click', tickleSun);
   $('scene').addEventListener('click', poke);
+  $('stage').addEventListener('pointermove', lookAt);
   $('sound').addEventListener('click', () => {
     const on = sound.setEnabled(!sound.isOn());
     renderSound();
