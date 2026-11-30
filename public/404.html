@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No page here · The Typillar Nursery</title>
+<meta name="description" content="This page does not exist. At the Typillar Nursery, every wrong address lays an egg.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFF6E5">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/nursery.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body class="lost">
+<a class="skip-link" href="#ways-out" data-i18n="skip">Skip to the way out</a>
+<header class="top">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="" width="36" height="36"> <span data-i18n="brand">The Typillar Nursery</span></a>
+  <div class="tools" id="tools" hidden>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" class="chip" data-lang="en" lang="en" aria-pressed="true">EN</button>
+      <button type="button" class="chip" data-lang="hi" lang="hi" aria-pressed="false">हिं</button>
+      <button type="button" class="chip" data-lang="es" lang="es" aria-pressed="false">ES</button>
+    </div>
+    <button type="button" class="chip sound" id="sound" aria-pressed="false"><span class="sound-icon" aria-hidden="true"></span><span id="sound-label">Sound off</span></button>
+  </div>
+</header>
+
+<main id="main" class="layout">
+  <section class="miss paper" aria-labelledby="miss-title">
+    <p class="eyebrow" data-i18n="eyebrow">Error 404 · page not found</p>
+    <h1 id="miss-title" data-i18n="title">No page here.</h1>
+    <p class="lede" data-i18n="lede">The link is broken or has a typo in it. That is not your fault, and nothing else is lost.</p>
+    <p class="asked" id="asked" hidden><span data-i18n="asked">You asked for</span> <code id="asked-path"></code></p>
+    <nav class="ways-out" id="ways-out" aria-label="Ways out">
+      <span class="perch" id="perch"><a class="btn btn-home" id="home-link" href="/" data-i18n="home">Take me home</a></span>
+      <button type="button" class="btn btn-back" id="back" hidden data-i18n="back">Go back</button>
+    </nav>
+    <p class="suggest" id="suggest" hidden><span data-i18n="suggest">Did you mean</span> <a id="suggest-link" href="/field-guide/">/field-guide</a>?</p>
+    <p class="rooms"><span data-i18n="rooms">Other rooms:</span> <a href="/field-guide/" data-i18n="room-guide">Field guide</a> · <a href="/about/" data-i18n="room-about">About the nursery</a></p>
+  </section>
+
+  <section class="nursery" id="nursery" aria-labelledby="nursery-title" hidden>
+    <h2 id="nursery-title" data-i18n="nursery-title">Meanwhile, your wrong turn laid an egg</h2>
+    <div class="stage paper" id="stage">
+      <svg id="scene" viewBox="0 0 400 300" aria-hidden="true" focusable="false"></svg>
+      <button type="button" class="sun-btn" id="sun" aria-label="The little sun"></button>
+    </div>
+    <div class="controls">
+      <button type="button" class="btn btn-act" id="act">Hatch the egg</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </div>
+    <p class="note" id="note"></p>
+    <figure class="card paper" id="card" hidden>
+      <div class="card-art" id="card-art" aria-hidden="true"></div>
+      <figcaption>
+        <p class="card-line" id="card-line"></p>
+        <p class="card-latin" id="card-latin"></p>
+        <p class="card-meta" id="card-meta"></p>
+      </figcaption>
+    </figure>
+  </section>
+</main>
+
+<footer class="foot">
+  <p data-i18n="foot">Hand-stitched for the haX.baby 404 Hackathon. No trackers, no cookies, nothing leaves your browser.</p>
+</footer>
+</body>
+</html>

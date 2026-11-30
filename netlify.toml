@@ -1,0 +1,17 @@
+# Plain static site. No build step, no redirects, no rewrites.
+# Netlify serves public/404.html with a real HTTP 404 for any path that has no file.
+[build]
+  publish = "public"
+  command = ""
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+    Service-Worker-Allowed = "/"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"

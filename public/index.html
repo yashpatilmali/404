@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Typillar Nursery</title>
+<meta name="description" content="A small felt nursery where every wrong address lays an egg that hatches into a typillar.">
+<meta name="theme-color" content="#FFF6E5">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/nursery.css">
+<script type="module" src="/assets/home.js"></script>
+</head>
+<body class="room">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/" aria-current="page"><img src="/favicon.svg" alt="" width="36" height="36"> <span>The Typillar Nursery</span></a>
+  <nav class="room-nav" aria-label="Rooms"><a href="/field-guide/">Field guide</a> <a href="/about/">About</a></nav>
+</header>
+<main id="main" class="page paper">
+  <p class="eyebrow">Welcome in</p>
+  <h1>The Typillar Nursery</h1>
+  <p class="lede">This is a small, soft website with only three rooms. That is on purpose. The interesting part happens when you take a wrong turn.</p>
+  <p>Every address that doesn't exist lays an egg here. The egg hatches into a <strong>typillar</strong>: a felt caterpillar stitched together from the words of the address you typed. Feed it three leaves and see what it grows into.</p>
+  <h2>Take a wrong turn on purpose</h2>
+  <ul class="tries">
+    <li><a href="/ghost">/ghost</a></li>
+    <li><a href="/deep/lost/page">/deep/lost/page</a></li>
+    <li><a href="/feild-gide">/feild-gide</a> <span class="hint">(a typo, on purpose)</span></li>
+    <li><a href="/moon/socks/for/sleepy/snails">/moon/socks/for/sleepy/snails</a></li>
+  </ul>
+  <p>Each one is a real 404, the server's honest "this page is not here". The nursery just makes it kinder.</p>
+  <section class="branch-box" id="branch-box" hidden aria-labelledby="branch-title">
+    <h2 id="branch-title">Your branch</h2>
+    <p id="branch-text"></p>
+    <ul class="branch-list" id="branch-list"></ul>
+  </section>
+  <p class="rooms">Rooms: <a href="/field-guide/">Field guide</a> · <a href="/about/">About the nursery</a></p>
+</main>
+<footer class="foot"><p>Hand-stitched for the haX.baby 404 Hackathon. No trackers, no cookies, nothing leaves your browser.</p></footer>
+</body>
+</html>

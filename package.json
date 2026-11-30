@@ -1,0 +1,16 @@
+{
+  "name": "typillar-nursery",
+  "version": "1.0.0",
+  "description": "A 404 page where every wrong address lays an egg that hatches into a typillar. haX.baby 404 Hackathon entry.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/",
+    "check": "node scripts/check-404.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
