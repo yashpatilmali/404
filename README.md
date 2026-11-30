@@ -13,7 +13,7 @@ Entry for the haX.baby 404 Hackathon, theme "the missing page files". World: **C
 
 A dead end is usually the saddest page on a website. Here it is a nursery.
 
-When you ask for a page that doesn't exist, the server still answers with an honest **HTTP 404**, and the page says so in plain words: *No page here. The link is broken or has a typo in it. That is not your fault.* The big **Take me home** button is right there.
+When you ask for a page that doesn't exist, the server still answers with an honest **HTTP 404**, and the page says so in plain words: *This page doesn't exist. A typo or an old link. Not your fault.* That headline and the **Take me home** button stay pinned to the top of the screen the whole time.
 
 Meanwhile, your wrong turn has laid a felt egg. It hatches into a **typillar** (typo + caterpillar) stitched together from the address you typed:
 
@@ -24,6 +24,19 @@ Meanwhile, your wrong turn has laid a felt egg. It hatches into a **typillar** (
 When the egg cracks, the letters of your typo spill out like felt confetti. Feed it three leaves and it gets rounder and squishier, naps in a cocoon, and comes out as a butterfly with wings from the same seed. The butterfly flies over and **perches on the Take me home button**, because it knows the way. You get a collectible card ("/deep/lost/page grew up to be a Greater Puddle Brimstone") and can save it as a PNG.
 
 The lost place, in this world, is a nursery for things that went missing. A broken link isn't a failure. It's something small that needs looking after for a minute before you go home.
+
+### Mini games
+
+After the egg hatches, four optional game cards appear on the same page. There are no new routes. Each win gives the creature a charm that it wears on the stage, on the perched butterfly and on the saved card.
+
+| Game | How to play | Charm |
+|---|---|---|
+| **Path Home** | Guide the typillar through a 5x5 maze to its house. The maze is carved from the address, so every URL has its own, and it is always solvable. | Hat |
+| **Letter Lunch** | Tap leaf letters in order to spell the last word of the address, or HOME if it is longer than 6 letters. The typillar grows a segment per letter. | Scarf |
+| **Wing Pairs** | Match 4 pairs of wings. Pairs differ by shape (round, pointed, tailed, wavy), not only by colour. | Crown |
+| **Flower Song** | Watch a slow flower pattern, then repeat it. 4 rounds, from 2 to 5 flowers. | Lantern |
+
+The rules are the same for every game. There are no timers and no game over: a wrong move only gives a gentle hint. Every game works by tap and by keyboard, and the maze also has arrow buttons. A close button or Esc returns focus to the game card. Progress is announced through a live region. Reduced motion removes the animations. Sound plays only when it is switched on. The games file loads only when a card is opened.
 
 ### Things to find
 
@@ -87,7 +100,8 @@ public/
   sw.js                offline support that never turns a 404 into a 200
   favicon.svg
   assets/
-    app.js             life cycle, flight, card, PNG export, secret, wiring
+    app.js             life cycle, flight, card, PNG export, secret, game cards, wiring
+    games.js           the four mini games (loaded only when a game is opened)
     art.js             all SVG drawing: scene, egg, typillar, cocoon, butterfly
     seed.js            path -> genes (hash, PRNG, colours, names, melody)
     match.js           fuzzy "did you mean" for real routes
@@ -107,7 +121,8 @@ test/                  node --test suites
 - `prefers-reduced-motion`: no wiggle, flight, smooth scrolling or animation at all. The story and content are the same.
 - Text is plum on cream or cream on plum (about 13:1). Tap targets are at least 44px. No horizontal scroll at 360px.
 - `lang` is set correctly when switching between English, हिन्दी and Español. The language is picked from the browser and can be changed.
-- No frameworks, no build step, no web fonts, no images, no external requests. All art is SVG generated in code. The 404 page loads 9 small files: about 95 KB uncompressed and about 30 KB compressed.
+- No frameworks, no build step, no web fonts, no images, no external requests. All art is SVG generated in code.
+- Size: the 404 page's first load is about 118 KB uncompressed and 37 KB compressed. The games file adds 15 KB, and only when a game is opened. The whole site is 145 KB uncompressed and 48 KB compressed. The code ships unminified so it stays readable.
 
 ## Privacy and safety
 
@@ -116,7 +131,7 @@ No trackers, analytics, cookies or third-party requests. Raised butterflies are 
 ## AI disclosure
 
 - **Claude (chat):** helped shape the concept and wrote the build prompt.
-- **Claude Code:** wrote the code, SVG art generators, copy, Hindi and Spanish translations, tests, status checker and these docs. It also ran the local tests and the browser checks.
+- **Claude Code:** wrote the code, SVG art generators, the four mini games, copy, Hindi and Spanish translations, tests, status checker and these docs. It also ran the local tests and the browser checks.
 - The Hindi and Spanish text was machine-written and has not been reviewed by a native speaker.
 
 ## Credits

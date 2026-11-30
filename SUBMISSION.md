@@ -21,6 +21,8 @@ The Typillar Nursery is a felt-and-paper nursery that lives where missing pages 
 
 Feed it three leaves and it naps in a cocoon, then comes out as a butterfly with wings from the same seed. The butterfly flies to the Take me home button and waits for you there, because it knows the way. You get a collectible card ("/deep/lost/page grew up to be a Greater Puddle Brimstone") to save as a PNG.
 
+While it grows, four optional mini games appear on the same page: Path Home, a 5x5 maze carved from the URL; Letter Lunch, spelling the URL word with leaf letters; Wing Pairs, matching wings by shape; and Flower Song, repeating a slow flower pattern. Each win gives the creature a charm (hat, scarf, crown or lantern) that also appears on the saved card. There are no timers and no game over.
+
 The lost place represents what a broken link really is: something small that went missing and needs looking after for a minute before you go home. Butterflies remember you. On later wrong turns they gather on the branch to greet the new egg, and on the third visit they knit it a scarf from their wing colours. Type "silk", or tap the sun three times, to open the golden night garden.
 
 ## How we built it
@@ -30,7 +32,7 @@ Plain HTML, CSS and vanilla JavaScript modules, with no framework, no build step
 ## AI disclosure
 
 - **Claude (chat):** helped shape the concept and wrote the build prompt.
-- **Claude Code:** wrote all of the code (pages, styles, SVG art generators, life-cycle animation, fuzzy route matching, Web Audio chimes, service worker, local server, tests, status checker). It also wrote the copy, the Hindi and Spanish translations and the docs, and ran the local and browser tests.
+- **Claude Code:** wrote all of the code (pages, styles, SVG art generators, life-cycle animation, the four mini games, fuzzy route matching, Web Audio chimes, service worker, local server, tests, status checker). It also wrote the copy, the Hindi and Spanish translations and the docs, and ran the local and browser tests.
 - The Hindi and Spanish text is machine-written and was not reviewed by a native speaker.
 - Other tools: none. *(Edit this line if you used anything else.)*
 
@@ -52,6 +54,6 @@ Plain HTML, CSS and vanilla JavaScript modules, with no framework, no build step
 | 0:26 | Press Enter three times to feed leaves | "Keyboard only. Focus never moves. It gets rounder with every leaf." |
 | 0:34 | Cocoon, then the butterfly flies to Take me home | "A short nap, then a butterfly. It flies to the Take me home button, because it knows the way." |
 | 0:42 | Card, then press Enter on Save my butterfly | "Every wrong address grows its own species. You can keep the card." |
-| 0:47 | Visit `/ghost` | "A different wrong turn grows a different creature, and the first butterfly comes back to say hello." |
+| 0:47 | Open Path Home and solve it with the arrow keys | "While it grows there are four little games. The maze comes from the URL. Winning gives it a hat." |
 | 0:53 | Type `silk` | "And there's a secret night garden." |
 | 0:57 | Click Take me home | "Then home." |
