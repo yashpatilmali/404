@@ -17,6 +17,11 @@ async function check(path, expected, method) {
   const body = method === 'GET' ? await res.text() : '';
   let ok = res.status === expected;
   let note = '';
+  const type = res.headers.get('content-type') || '';
+  if (ok && expected === 404 && !type.startsWith('text/html')) {
+    ok = false;
+    note = `content-type is "${type}", not text/html`;
+  }
   if (ok && expected === 404 && method === 'GET' && !body.includes('No page here.')) {
     ok = false;
     note = 'body is not the nursery page';

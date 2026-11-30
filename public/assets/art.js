@@ -155,6 +155,9 @@ function flower(x, y, petal, s = 1) {
   return g;
 }
 
+/** The creature is drawn at this size inside the 400 x 300 scene. */
+export const CREATURE_SCALE = 1.4;
+
 /** Perch spots on the branch for butterflies from earlier visits. */
 export const PERCHES = [[44, 80], [92, 86], [140, 87], [188, 82], [232, 72]];
 
@@ -202,7 +205,7 @@ export function buildScene(svg) {
     ]),
     el('g', { class: 'night-only' }, [
       el('circle', { r: 40, fill: 'url(#glow)', opacity: 0.45 }),
-      el('path', { d: 'M6 -25A25 25 0 1 0 6 25A19 19 0 1 1 6 -25Z', fill: INK.butter, stroke: '#E3A93A', 'stroke-width': 2 }),
+      el('path', { d: 'M1.2 -24A24 24 0 1 0 21.7 10.2A20 20 0 1 1 1.2 -24Z', fill: INK.butter, stroke: '#E3A93A', 'stroke-width': 2, 'stroke-linejoin': 'round' }),
       el('path', { d: 'M-14 -4q3 3 6 0', fill: 'none', stroke: INK.plum, 'stroke-width': 2, 'stroke-linecap': 'round' }),
       el('ellipse', { cx: -13, cy: 5, rx: 3.6, ry: 2.4, fill: INK.coral, opacity: 0.6 }),
       el('path', { d: 'M-12 10q3 2.5 6 0', fill: 'none', stroke: INK.plum, 'stroke-width': 1.8, 'stroke-linecap': 'round' })
@@ -240,7 +243,7 @@ export function buildScene(svg) {
     el('path', { d: 'M-84 0C-24 -5 40 -6 94 -4M-40 -2l14 -10M0 -3l14 -11M40 -4l12 -10M-30 -1l12 9M10 -2l12 9M48 -3l10 8', fill: 'none', stroke: '#5E9E5B', 'stroke-width': 1.6, 'stroke-dasharray': '4 3', 'stroke-linecap': 'round' })
   ]));
 
-  const creature = el('g', { id: 'creature', transform: 'translate(200 248)' });
+  const creature = el('g', { id: 'creature', transform: `translate(200 250) scale(${CREATURE_SCALE})` });
   svg.append(creature);
   const fx = el('g', { class: 'fx' });
   svg.append(fx);
@@ -338,8 +341,6 @@ export function makeTypillar(genes, { hat = true, scarf = null } = {}) {
     ]));
   });
 
-  if (scarf && scarf.length >= 2) g.append(makeScarf(scarf, r1(head.x - HR - 6), r1(head.y + 12), 22, 9, true));
-
   const headGroup = el('g', { transform: `translate(${r1(head.x)} ${r1(head.y)})` });
   const bob = el('g', { class: 'head-bob' }, [
     el('path', { d: 'M-7 -19C-10 -32 -17 -37 -22 -39M7 -20C9 -33 15 -38 21 -41', fill: 'none', stroke: INK.plum, 'stroke-width': 2.4, 'stroke-linecap': 'round' }),
@@ -349,6 +350,7 @@ export function makeTypillar(genes, { hat = true, scarf = null } = {}) {
     el('circle', { r: HR - 4, fill: 'none', stroke: STITCH, 'stroke-width': 1.4, 'stroke-dasharray': '3 3' }),
     face()
   ]);
+  if (scarf && scarf.length >= 2) bob.append(makeScarf(scarf, -20, 13, 34, 9, true));
   if (hat) bob.append(shellHat(genes));
   headGroup.append(bob);
   g.append(headGroup);

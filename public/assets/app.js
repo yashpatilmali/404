@@ -189,9 +189,9 @@ function fx(node, life = 1800) {
 }
 
 function bubble(text) {
-  const box = current.node.getBBox ? current.grow.getBBox() : { x: -20, y: -80, width: 40 };
-  const scale = parseFloat(current.grow.style.transform.replace(/[^\d.]/g, '')) || 1;
-  fx(art.makeBubble(200 + (box.x + box.width) * scale * 0.5, 248 + box.y * scale - 6, text), 1400);
+  const box = current.grow.getBBox();
+  const scale = (parseFloat(current.grow.style.transform.replace(/[^\d.]/g, '')) || 1) * art.CREATURE_SCALE;
+  fx(art.makeBubble(200 + (box.x + box.width * 0.75) * scale, Math.max(34, 250 + box.y * scale - 4), text), 1400);
 }
 
 function renderFlock() {
@@ -245,7 +245,7 @@ async function hatch() {
   const typillar = art.makeTypillar(genes, { hat: true, scarf });
   mouth = typillar.mouth;
   setCreature(typillar.group, GROWTH[0], 'pop-in');
-  props.replaceChildren(art.el('g', { transform: 'translate(-150 6) scale(.5)' }, art.makeShellBottom(genes)));
+  props.replaceChildren(art.el('g', { transform: 'translate(-112 6) scale(.5)' }, art.makeShellBottom(genes)));
   state.stage = 'larva';
   state.fed = 0;
   state.busy = false;
@@ -266,7 +266,8 @@ async function feed() {
     snack.classList.add('drop');
     await wait(560);
     snack.classList.add('munch');
-    for (let i = 0; i < 3; i++) fx(art.makeSpark(200 + mouth.x * scale + 6 + i * 7, 248 + mouth.y * scale - 10 - i * 6, '#6DB06A'), 900);
+    const k = scale * art.CREATURE_SCALE;
+    for (let i = 0; i < 3; i++) fx(art.makeSpark(200 + mouth.x * k + 8 + i * 8, 250 + mouth.y * k - 12 - i * 7, '#6DB06A'), 900);
     await wait(420);
     holder.remove();
   }

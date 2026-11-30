@@ -48,9 +48,10 @@ const server = createServer(async (req, res) => {
   const { pathname } = new URL(req.url, 'http://localhost');
   const file = await findFile(pathname);
   const status = file ? 200 : 404;
-  const body = await readFile(file || join(ROOT, '404.html'));
+  const served = file || join(ROOT, '404.html');
+  const body = await readFile(served);
   res.writeHead(status, {
-    'Content-Type': TYPES[extname(file || '.html')] || 'application/octet-stream',
+    'Content-Type': TYPES[extname(served)] || 'application/octet-stream',
     'Content-Length': body.length,
     'Cache-Control': 'no-cache'
   });
