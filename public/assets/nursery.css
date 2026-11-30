@@ -47,6 +47,7 @@ body {
   background-color: var(--bg);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .23 0 0 0 0 .14 0 0 0 0 .25 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   overflow-x: clip;
+  overflow-wrap: anywhere;
   transition: background-color .6s ease, color .6s ease;
 }
 
@@ -89,6 +90,7 @@ html.night code { background: rgba(255, 209, 102, .18); }
 .tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .tools[hidden] { display: none; }
 .langs { display: flex; gap: 4px; padding: 3px; border-radius: 999px; background: rgba(59, 35, 64, .07); }
+.langs .chip { font-size: .9rem; padding: 6px 11px; }
 html.night .langs { background: rgba(255, 246, 229, .1); }
 .chip {
   font: inherit; font-weight: 800; font-size: .95rem; color: var(--ink);
@@ -170,7 +172,7 @@ h2 { font-size: 1.3rem; line-height: 1.2; margin: 1.6em 0 .5em; }
 
 .suggest { margin: 0 0 10px; font-size: 1.1rem; }
 .suggest[hidden] { display: none; }
-.suggest a { font-weight: 800; display: inline-block; padding: 8px 2px; overflow-wrap: anywhere; }
+.suggest a { font-weight: 800; display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; }
 .rooms { margin: 6px 0 0; }
 .rooms a { display: inline-block; padding: 10px 2px; font-weight: 700; }
 
@@ -226,6 +228,9 @@ html.night .note { background: rgba(255, 246, 229, .09); box-shadow: inset 0 0 0
 .foot { max-width: 1180px; margin: 0 auto; padding: 4px clamp(14px, 4vw, 36px) 32px; font-size: .92rem; }
 
 @media (max-width: 420px) {
+  .tools { gap: 6px; }
+  .langs .chip { padding: 6px 8px; font-size: .85rem; }
+  .sound { padding: 6px 10px; }
   .btn { width: 100%; }
   .perch { width: 100%; }
   .card { grid-template-columns: 88px minmax(0, 1fr); }

@@ -57,7 +57,7 @@ export function cleanToken(text) {
  * Best real room for a broken path, or null when nothing is close.
  * Returns { path, score }.
  */
-export function suggestRoute(pathname, routes = ROUTES, threshold = 0.6) {
+export function suggestRoute(pathname, routes = ROUTES, threshold = 0.67) {
   const parts = pathSegments(pathname).map(cleanToken).filter(Boolean);
   if (!parts.length) return null;
   const tokens = new Set(parts);

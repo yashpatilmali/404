@@ -319,7 +319,7 @@ async function flyHome() {
 
   if (calm() || typeof document.body.animate !== 'function') {
     perch.append(perched);
-    setCreature(art.makeCocoon(genes, { open: true }), 1);
+    setCreature(art.makeCocoon(genes, { open: true }), 0.75);
     return;
   }
 
@@ -338,7 +338,7 @@ async function flyHome() {
   flyer.style.height = `${to.height}px`;
   flyer.append(art.butterflySvg(genes, { golden: state.golden, scarf, size: 70 }));
   document.body.append(flyer);
-  setCreature(art.makeCocoon(genes, { open: true }), 1);
+  setCreature(art.makeCocoon(genes, { open: true }), 0.75);
 
   const startX = from.left + from.width / 2 - to.width / 2;
   const startY = Math.min(window.innerHeight - to.height, Math.max(0, from.top + from.height / 2 - to.height / 2));
@@ -547,7 +547,9 @@ function wireBack() {
   back.hidden = false;
   let timer = 0;
   back.addEventListener('click', () => {
-    if (window.history.length > 1) {
+    // Go back only when the visitor arrived from a real page. A fresh tab, a typed
+    // address or a bookmark has no referrer, so "back" would leave for a blank tab: go home instead.
+    if (window.history.length > 1 && document.referrer) {
       const here = location.href;
       window.history.back();
       timer = setTimeout(() => {

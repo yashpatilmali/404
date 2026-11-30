@@ -23,6 +23,7 @@ test('nonsense gets no suggestion instead of a bad one', () => {
   assert.equal(suggestRoute('/a/b/c'), null);
   assert.equal(suggestRoute('/'), null);
   assert.equal(suggestRoute('/%ZZ'), null);
+  assert.equal(suggestRoute('/moon/socks/for/sleepy/snails'), null, 'socks is not docs');
 });
 
 test('edit distance counts swaps as one step', () => {
