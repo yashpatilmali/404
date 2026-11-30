@@ -1,59 +1,68 @@
 # Submission: The Typillar Nursery
 
-Replace `YOUR-PROJECT` with the Vercel production domain, then paste.
+Ready to paste into the form.
 
 ## Links
 
-- **Live URL:** https://YOUR-PROJECT.vercel.app
-- **Broken URL, shallow:** https://YOUR-PROJECT.vercel.app/ghost
-- **Broken URL, nested:** https://YOUR-PROJECT.vercel.app/deep/lost/page
+- **Live site:** https://404-chi-henna.vercel.app
+- **Broken link, shallow:** https://404-chi-henna.vercel.app/ghost
+- **Broken link, nested:** https://404-chi-henna.vercel.app/deep/lost/page
 - **Public repo:** https://github.com/yashpatilmali/404
 
 ## World
 
 Cute.
 
+## Pitch
+
+A 404 page where every wrong address lays an egg.
+
 ## Project story
 
-Every wrong address lays an egg.
+We picked the Cute world because a broken link is a small, sad moment. Something cute and kind fits it better than something scary.
 
-The Typillar Nursery is a felt-and-paper nursery that lives where missing pages should be. The server answers honestly with a real HTTP 404, and the page says so in plain words, with a big Take me home button. Meanwhile, the address you mistyped has laid a felt egg. When it cracks, the letters of your typo spill out like felt confetti, and out wriggles a typillar (typo + caterpillar) with one round segment for each word in your path, each embroidered with that word. Its colours, pattern and species come from a hash of the address, so every wrong turn grows a different creature and the same wrong turn always grows the same one.
+The page tells you the problem first: "This page doesn't exist. A typo or an old link. Not your fault." The headline and a Take me home button stay pinned to the top of the screen. Every missing address returns a real 404 status.
 
-Feed it three leaves and it naps in a cocoon, then comes out as a butterfly with wings from the same seed. The butterfly flies to the Take me home button and waits for you there, because it knows the way. You get a collectible card ("/deep/lost/page grew up to be a Greater Puddle Brimstone") to save as a PNG.
+Meanwhile, your wrong address lays a felt egg. When it hatches, the letters of your address spill out, and a typillar (typo + caterpillar) wriggles out with one segment per word of the address. Its colours, pattern and species name come from the address, so every wrong turn grows a different creature. Feed it 3 leaves and it naps in a cocoon. Then a butterfly comes out and flies to the Take me home button, because it knows the way. You can save its card as a picture.
 
-While it grows, four optional mini games appear on the same page: Path Home, a 5x5 maze carved from the URL; Letter Lunch, spelling the URL word with leaf letters; Wing Pairs, matching wings by shape; and Flower Song, repeating a slow flower pattern. Each win gives the creature a charm (hat, scarf, crown or lantern) that also appears on the saved card. There are no timers and no game over.
+While it grows, 4 optional games appear on the same page:
 
-The lost place represents what a broken link really is: something small that went missing and needs looking after for a minute before you go home. Butterflies remember you. On later wrong turns they gather on the branch to greet the new egg, and on the third visit they knit it a scarf from their wing colours. Type "silk", or tap the sun three times, to open the golden night garden.
+- **Path Home:** guide it through a 5x5 maze made from the address.
+- **Letter Lunch:** spell the address word with leaf letters.
+- **Wing Pairs:** match wings by their shape.
+- **Flower Song:** repeat a slow flower pattern.
+
+Each win gives the creature a hat, scarf, crown or lantern, which also shows on the saved card. There are no timers and no game over. Every game works by tap and by keyboard.
+
+The nursery is a home for things that got lost. A broken link isn't your failure. It's something small that needs looking after for a minute before you go home.
 
 ## How we built it
 
-Plain HTML, CSS and vanilla JavaScript modules, with no framework, no build step and no external requests. Every drawing is SVG generated in code from the address. Sounds are synthesised live with Web Audio and stay off until you turn them on. The page works without JavaScript. It has full keyboard support with one primary button whose label changes, a live region and a written field note at every stage, and a reduced-motion mode with the same content. It speaks English, हिन्दी and Español. A service worker adds offline support without ever turning a 404 into a 200. `public/404.html` is served by the host for every missing path with a real 404 status: no redirects, no rewrites, no SPA fallback.
+Plain HTML, CSS and JavaScript, with no frameworks and no build step. Every drawing is SVG made in code. Sounds are made live by the browser and stay off until you turn them on. It works with a keyboard and with screen readers, and it respects reduced motion. It speaks English, हिन्दी and Español, and works offline. Vercel serves `public/404.html` with a real 404 status for every missing address, with no redirects.
 
 ## AI disclosure
 
-- **Claude (chat):** helped shape the concept and wrote the build prompt.
-- **Claude Code:** wrote all of the code (pages, styles, SVG art generators, life-cycle animation, the four mini games, fuzzy route matching, Web Audio chimes, service worker, local server, tests, status checker). It also wrote the copy, the Hindi and Spanish translations and the docs, and ran the local and browser tests.
-- The Hindi and Spanish text is machine-written and was not reviewed by a native speaker.
-- Other tools: none. *(Edit this line if you used anything else.)*
+- **Claude (chat):** shaped the concept and wrote the prompts.
+- **Claude Code:** wrote all the code, drawings, games, text, translations, tests and docs. It also ran the tests and browser checks and took the screenshots.
+- **No other AI tools** were used.
+- The Hindi and Spanish text was written by AI and not checked by a native speaker.
 
-## Assets and libraries
+## Credits and team
 
-- All illustrations are original SVG generated by our code. No image files, icon sets or stock art.
-- All sounds are synthesised with the Web Audio API. No audio files.
-- System fonts only. No runtime libraries or third-party requests.
-- Playwright (playwright-core, Apache-2.0) drove Microsoft Edge for local testing only. It is not shipped.
+- **Team:** yashpatilmali
+- All drawings are original and made in code. Sounds are made live with the Web Audio API. No images, sound files, fonts or libraries are used.
+- Playwright was used only for testing on our computer. It is not part of the site.
 
 ## 60-second recording script
 
 | Time | Show | Say |
 |---|---|---|
-| 0:00 | Address bar: type `/deep/lost/page` and press Enter | "This page doesn't exist." |
-| 0:05 | The page: headline, explanation, Take me home | "It says so plainly. It's not your fault, and here's the way home." |
-| 0:12 | Open DevTools, Network tab, Doc filter, reload | "And it's a real 404. No redirect." |
-| 0:18 | Close DevTools. Tab to the yellow button, press Enter | "Meanwhile, the wrong address laid an egg. It hatches into a typillar, one segment per word: deep, lost, page." |
-| 0:26 | Press Enter three times to feed leaves | "Keyboard only. Focus never moves. It gets rounder with every leaf." |
-| 0:34 | Cocoon, then the butterfly flies to Take me home | "A short nap, then a butterfly. It flies to the Take me home button, because it knows the way." |
-| 0:42 | Card, then press Enter on Save my butterfly | "Every wrong address grows its own species. You can keep the card." |
-| 0:47 | Open Path Home and solve it with the arrow keys | "While it grows there are four little games. The maze comes from the URL. Winning gives it a hat." |
-| 0:53 | Type `silk` | "And there's a secret night garden." |
+| 0:00 | Type `/deep/lost/page` in the address bar | "This page doesn't exist." |
+| 0:05 | The pinned headline and Take me home | "It says so plainly, and the way home is always on screen." |
+| 0:10 | DevTools, Network tab, Doc filter, reload | "It's a real 404. No redirect." |
+| 0:16 | Tab to Hatch the egg, press Enter | "The wrong address laid an egg. The letters spill out, and out comes a typillar: deep, lost, page." |
+| 0:25 | Open Path Home, solve it with the arrow keys, press Esc | "While it grows there are 4 little games. This maze comes from the address. Winning gives it a hat." |
+| 0:37 | Press Enter 3 times to feed it | "Keyboard only. It gets rounder with every leaf." |
+| 0:44 | Cocoon, then the butterfly flies to Take me home | "A short nap, then a butterfly. It flies to Take me home, because it knows the way." |
+| 0:52 | Save my butterfly | "Every address grows its own species, and you can keep the card." |
 | 0:57 | Click Take me home | "Then home." |
