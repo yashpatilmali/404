@@ -1,13 +1,13 @@
 # Submission: The Typillar Nursery
 
-Replace the three `YOUR-...` placeholders, then paste.
+Replace `YOUR-PROJECT` with the Vercel production domain, then paste.
 
 ## Links
 
 - **Live URL:** https://YOUR-PROJECT.vercel.app
 - **Broken URL, shallow:** https://YOUR-PROJECT.vercel.app/ghost
 - **Broken URL, nested:** https://YOUR-PROJECT.vercel.app/deep/lost/page
-- **Public repo:** https://github.com/YOUR-USER/YOUR-REPO
+- **Public repo:** https://github.com/yashpatilmali/404
 
 ## World
 

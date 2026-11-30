@@ -43,10 +43,10 @@ The lost place, in this world, is a nursery for things that went missing. A brok
 
 There is **no redirect, no rewrite and no SPA catch-all**.
 
-- `public/404.html` is a static file. Vercel and Netlify both serve it automatically, with status **404**, for any path that has no file. `/ghost`, `/deep/lost/page` and `/a/b/c` all return a real 404 document.
+- `public/404.html` is a static file. Vercel serves it automatically, with status **404**, for any path that has no file. `/ghost`, `/deep/lost/page` and `/a/b/c` all return a real 404 document.
 - Every asset and link in `404.html` is root-absolute (`/assets/app.js`), so nested missing paths load correctly.
 - The page works without JavaScript: the message, the explanation, **Take me home** and links to the other rooms are plain HTML. JavaScript adds Go back, the missing path, the suggestion and the nursery.
-- `vercel.json` only sets the output folder and two headers. `netlify.toml` does the same for Netlify. Neither has redirects.
+- `vercel.json` only sets the output folder and two headers. It has no redirects and no rewrites.
 - The service worker (`public/sw.js`) is network-first and returns network responses untouched, so a real 404 stays a 404. Only when the network fails does it serve cached real pages, or, for a missing route, the cached nursery page built as `new Response(html, { status: 404 })`. It never turns a 404 into a 200.
 
 Check any deployment yourself:
@@ -75,8 +75,6 @@ node scripts/check-404.mjs         # status-code contract against localhost:8080
 **Vercel (dashboard):** import the GitHub repository, keep the framework preset as "Other", and deploy. `vercel.json` already points Vercel at `public/`. Share the production domain (`your-project.vercel.app`), not a preview URL, because preview URLs can sit behind Vercel's login.
 
 **Vercel (CLI):** `npx vercel --prod`
-
-**Netlify:** `netlify deploy --prod --dir public`, or connect the repository. `netlify.toml` sets `publish = "public"`.
 
 ## Files
 
@@ -131,5 +129,3 @@ No trackers, analytics, cookies or third-party requests. Raised butterflies are 
 ## License
 
 MIT
-#   4 0 4  
- 

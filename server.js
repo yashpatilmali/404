@@ -1,4 +1,4 @@
-// Zero-dependency local server that behaves like the Netlify deploy:
+// Zero-dependency local server that behaves like the Vercel deploy:
 // real files are served with 200, and any path without a file gets
 // public/404.html with a real HTTP 404 status. No redirects, no SPA fallback.
 // Usage: node server.js   (PORT env var optional, default 8080)
