@@ -21,7 +21,7 @@ Meanwhile, your wrong turn has laid a felt egg. It hatches into a **typillar** (
 - colours, pattern, species name and Latin name worked out from a seeded hash of the path,
 - so `/ghost` and `/deep/lost/page` grow different creatures, and the same address always grows the same one.
 
-Feed it three leaves and it gets rounder and squishier, naps in a cocoon, and comes out as a butterfly with wings from the same seed. The butterfly flies over and **perches on the Take me home button**, because it knows the way. You get a collectible card ("/deep/lost/page grew up to be a Greater Puddle Brimstone") and can save it as a PNG.
+When the egg cracks, the letters of your typo spill out like felt confetti. Feed it three leaves and it gets rounder and squishier, naps in a cocoon, and comes out as a butterfly with wings from the same seed. The butterfly flies over and **perches on the Take me home button**, because it knows the way. You get a collectible card ("/deep/lost/page grew up to be a Greater Puddle Brimstone") and can save it as a PNG.
 
 The lost place, in this world, is a nursery for things that went missing. A broken link isn't a failure. It's something small that needs looking after for a minute before you go home.
 

@@ -17,7 +17,7 @@ Cute.
 
 Every wrong address lays an egg.
 
-The Typillar Nursery is a felt-and-paper nursery that lives where missing pages should be. The server answers honestly with a real HTTP 404, and the page says so in plain words, with a big Take me home button. Meanwhile, the address you mistyped has laid a felt egg. It hatches into a typillar (typo + caterpillar) with one round segment for each word in your path, each embroidered with that word. Its colours, pattern and species come from a hash of the address, so every wrong turn grows a different creature and the same wrong turn always grows the same one.
+The Typillar Nursery is a felt-and-paper nursery that lives where missing pages should be. The server answers honestly with a real HTTP 404, and the page says so in plain words, with a big Take me home button. Meanwhile, the address you mistyped has laid a felt egg. When it cracks, the letters of your typo spill out like felt confetti, and out wriggles a typillar (typo + caterpillar) with one round segment for each word in your path, each embroidered with that word. Its colours, pattern and species come from a hash of the address, so every wrong turn grows a different creature and the same wrong turn always grows the same one.
 
 Feed it three leaves and it naps in a cocoon, then comes out as a butterfly with wings from the same seed. The butterfly flies to the Take me home button and waits for you there, because it knows the way. You get a collectible card ("/deep/lost/page grew up to be a Greater Puddle Brimstone") to save as a PNG.
 
