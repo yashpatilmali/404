@@ -453,3 +453,4 @@ html.night .slot.got { color: var(--butter); }
 }
 .game-sub { display: block; }
 .game-sub::first-letter { text-transform: uppercase; }
+.rooms a { display: inline-flex; align-items: center; min-height: 44px; }
