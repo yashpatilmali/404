@@ -7,7 +7,7 @@
 - Live site: https://404-chi-henna.vercel.app
 - A shallow broken link: https://404-chi-henna.vercel.app/ghost
 - A nested broken link: https://404-chi-henna.vercel.app/deep/lost/page
-- A 60-second demo video with sound: [watch online](https://cdn.jsdelivr.net/gh/yashpatilmali/404@698b5167532aa13ac7853df09f48120c2f091184/docs/typillar-nursery-demo.mp4)
+- A 60-second demo video with sound: [watch online](https://cdn.jsdelivr.net/gh/yashpatilmali/404@59b66d5bca518e95d985eef07b70577fd8cc6aeb/docs/typillar-nursery-demo.mp4)
 
 Any address that doesn't exist works. Each one grows a different creature.
 
