@@ -7,7 +7,7 @@ const base = (process.argv[2] || process.env.BASE_URL || 'http://localhost:8080'
 const missing = ['/ghost', '/deep/lost/page', '/a/b/c', '/feild-gide', '/moon/socks/for/sleepy/snails/', '/caf%C3%A9?x=1', '/%E0%A4%A4%E0%A4%BF%E0%A4%A4%E0%A4%B2%E0%A5%80'];
 const found = ['/', '/field-guide/', '/about/', '/404.html', '/sw.js', '/favicon.svg',
   '/assets/nursery.css', '/assets/app.js', '/assets/home.js', '/assets/seed.js', '/assets/match.js',
-  '/assets/art.js', '/assets/i18n.js', '/assets/sound.js'];
+  '/assets/art.js', '/assets/i18n.js', '/assets/sound.js', '/assets/games.js'];
 
 let failures = 0;
 const rows = [];
@@ -22,7 +22,7 @@ async function check(path, expected, method) {
     ok = false;
     note = `content-type is "${type}", not text/html`;
   }
-  if (ok && expected === 404 && method === 'GET' && !body.includes('No page here.')) {
+  if (ok && expected === 404 && method === 'GET' && !body.includes('This page doesn')) {
     ok = false;
     note = 'body is not the nursery page';
   }

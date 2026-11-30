@@ -53,7 +53,8 @@ const state = { lang: 'en', stage: 'egg', fed: 0, busy: false, night: false, gol
 const GAMES = [
   { id: 'maze', charm: 'hat', icon: 'M4 4h16v16H4zM9 4v6M4 14h6M14 9v11M14 14h6' },
   { id: 'letters', charm: 'scarf', icon: 'M5 19 9 5l4 14M6.5 14h5M15 19c0-6 2-9 5-10-1 4-2 7-5 10z' },
-  { id: 'wings', charm: 'crown', icon: 'M12 6v13M12 9C9 3 3 4 4 9s5 4 8 1M12 9c3-6 9-5 8 0s-5 4-8 1' }
+  { id: 'wings', charm: 'crown', icon: 'M12 6v13M12 9C9 3 3 4 4 9s5 4 8 1M12 9c3-6 9-5 8 0s-5 4-8 1' },
+  { id: 'song', charm: 'lantern', icon: 'M12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM12 9.5C10 6 12 3 12 3s2 3 0 6.5M14.5 12c3.5-2 6.5 0 6.5 0s-3 2-6.5 0M12 14.5c2 3.5 0 6.5 0 6.5s-2-3 0-6.5M9.5 12C6 14 3 12 3 12s3-2 6.5 0' }
 ];
 const ICONS = {
   egg: 'M12 3C8.5 3 5.5 9 5.5 14a6.5 6.5 0 0 0 13 0C18.5 9 15.5 3 12 3z',
