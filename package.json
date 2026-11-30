@@ -7,7 +7,7 @@
   "license": "MIT",
   "scripts": {
     "start": "node server.js",
-    "test": "node --test test/",
+    "test": "node --test test/*.test.mjs",
     "check": "node scripts/check-404.mjs"
   },
   "engines": {

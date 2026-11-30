@@ -16,12 +16,12 @@
 <header class="top">
   <a class="brand" href="/"><img src="/favicon.svg" alt="" width="36" height="36"> <span data-i18n="brand">The Typillar Nursery</span></a>
   <div class="tools" id="tools" hidden>
-    <div class="langs" role="group" aria-label="Language">
-      <button type="button" class="chip" data-lang="en" lang="en" aria-pressed="true">EN</button>
-      <button type="button" class="chip" data-lang="hi" lang="hi" aria-pressed="false">हिं</button>
-      <button type="button" class="chip" data-lang="es" lang="es" aria-pressed="false">ES</button>
+    <div class="langs" id="lang-group" role="group" aria-label="Language">
+      <button type="button" class="chip" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+      <button type="button" class="chip" data-lang="hi" lang="hi" aria-label="हिन्दी" aria-pressed="false">हि</button>
+      <button type="button" class="chip" data-lang="es" lang="es" aria-label="Español" aria-pressed="false">ES</button>
     </div>
-    <button type="button" class="chip sound" id="sound" aria-pressed="false"><span class="sound-icon" aria-hidden="true"></span><span id="sound-label">Sound off</span></button>
+    <button type="button" class="chip sound" id="sound" aria-pressed="false"><span class="sound-icon" id="sound-icon" aria-hidden="true"></span><span id="sound-label">Sound</span> <span class="sound-state" id="sound-state" aria-hidden="true">off</span></button>
   </div>
 </header>
 
