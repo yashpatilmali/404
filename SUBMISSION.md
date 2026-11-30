@@ -8,6 +8,7 @@ Ready to paste into the form.
 - **Broken link, shallow:** https://404-chi-henna.vercel.app/ghost
 - **Broken link, nested:** https://404-chi-henna.vercel.app/deep/lost/page
 - **Public repo:** https://github.com/yashpatilmali/404
+- **Demo video (50 seconds):** https://github.com/yashpatilmali/404/blob/main/docs/typillar-nursery-demo.webm
 
 ## World
 
