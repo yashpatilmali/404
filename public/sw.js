@@ -1,13 +1,14 @@
 // sw.js: offline support that never turns a missing page into a found one.
 // Online: every response is passed through untouched (a real 404 stays a real 404).
 // Offline: cached real pages are served; missing routes get the nursery with status 404.
-const CACHE = 'typillar-nursery-v1';
+const CACHE = 'typillar-nursery-v2';
 const PAGES = ['/', '/field-guide/', '/about/'];
 const FILES = [
   '/404.html',
   '/favicon.svg',
   '/assets/nursery.css',
   '/assets/app.js',
+  '/assets/games.js',
   '/assets/home.js',
   '/assets/seed.js',
   '/assets/match.js',

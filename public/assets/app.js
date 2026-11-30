@@ -47,7 +47,21 @@ const seenBefore = flock.length > earlier.length;
 const scarf = earlier.length >= 2 ? earlier.slice(-5).map((b) => genesFor(b.path).colors.body.base) : null;
 const suggestion = suggestRoute(location.pathname);
 
-const state = { lang: 'en', stage: 'egg', fed: 0, busy: false, night: false, golden: false, sunTaps: 0, status: null, finishedAt: 0 };
+const state = { lang: 'en', stage: 'egg', fed: 0, busy: false, night: false, golden: false, sunTaps: 0, status: null, finishedAt: 0, charms: new Set(), gamesOn: false };
+
+/** Mini games: each win gives the creature a charm. Loaded only when opened. */
+const GAMES = [
+  { id: 'maze', charm: 'hat', icon: 'M4 4h16v16H4zM9 4v6M4 14h6M14 9v11M14 14h6' },
+  { id: 'letters', charm: 'scarf', icon: 'M5 19 9 5l4 14M6.5 14h5M15 19c0-6 2-9 5-10-1 4-2 7-5 10z' },
+  { id: 'wings', charm: 'crown', icon: 'M12 6v13M12 9C9 3 3 4 4 9s5 4 8 1M12 9c3-6 9-5 8 0s-5 4-8 1' }
+];
+const ICONS = {
+  egg: 'M12 3C8.5 3 5.5 9 5.5 14a6.5 6.5 0 0 0 13 0C18.5 9 15.5 3 12 3z',
+  leaf: 'M5 19C5 10 11 5 20 4c0 9-5 15-15 15zM5 19l7-7',
+  save: 'M12 4v11M7 10l5 5 5-5M5 20h14',
+  wait: 'M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18'
+};
+let gamesModule = null;
 let scene = null;
 let props = null;
 let current = null;
@@ -63,13 +77,31 @@ function setStatus(parts) {
   $('status').textContent = parts.map(([key, values]) => say(key, values)).join(' ');
 }
 
+function svgIcon(d, cls = 'ico') {
+  return art.el('svg', { viewBox: '0 0 24 24', class: cls, 'aria-hidden': 'true', focusable: 'false' },
+    art.el('path', { d, fill: 'none', stroke: 'currentColor', 'stroke-width': 2.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+}
+
 function renderAction() {
   const act = $('act');
   let label = T('act-wait');
-  if (state.stage === 'egg') label = T('act-hatch');
-  if (state.stage === 'larva') label = say('act-feed', { n: 3 - state.fed });
-  if (state.stage === 'done') label = T('act-save');
-  act.textContent = label;
+  let icon = ICONS.wait;
+  let left = null;
+  if (state.stage === 'egg') [label, icon] = [T('act-hatch'), ICONS.egg];
+  if (state.stage === 'larva') [label, icon, left] = [T('act-feed'), ICONS.leaf, 3 - state.fed];
+  if (state.stage === 'done') [label, icon] = [T('act-save'), ICONS.save];
+  const kids = [svgIcon(icon), document.createTextNode(label)];
+  if (left !== null) {
+    const badge = document.createElement('span');
+    badge.className = 'badge';
+    badge.setAttribute('aria-hidden', 'true');
+    badge.textContent = String(left);
+    const hidden = document.createElement('span');
+    hidden.className = 'visually-hidden';
+    hidden.textContent = ` (${say('left', { n: left })})`;
+    kids.push(badge, hidden);
+  }
+  act.replaceChildren(...kids);
   act.setAttribute('aria-disabled', String(['cocoon', 'butterfly'].includes(state.stage)));
 }
 
@@ -142,6 +174,57 @@ function renderSuggest() {
   $('suggest').hidden = false;
 }
 
+function renderGames() {
+  if (!state.gamesOn) return;
+  $('game-grid').replaceChildren(...GAMES.map((game) => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'game-card';
+    card.dataset.game = game.id;
+    card.dataset.won = String(state.charms.has(game.charm));
+    const name = document.createElement('span');
+    name.className = 'game-name';
+    name.textContent = T(`g-${game.id}`);
+    const sub = document.createElement('span');
+    sub.className = 'game-sub';
+    sub.textContent = say(state.charms.has(game.charm) ? 'won' : 'wins', { charm: T(`charm-${game.charm}`) });
+    card.append(svgIcon(game.icon, 'game-ico'), name, sub);
+    card.addEventListener('click', () => openGame(game.id, card));
+    return card;
+  }));
+  $('games').hidden = false;
+}
+
+async function openGame(id, card) {
+  try {
+    gamesModule = gamesModule || (await import('/assets/games.js'));
+    gamesModule.openGame(id, { genes, T, say, sound, calm, onWin }, card);
+  } catch {
+    /* offline before the game file was cached: the nursery still works */
+  }
+}
+
+function onWin(id, charm) {
+  const isNew = !state.charms.has(charm);
+  state.charms.add(charm);
+  const card = $('game-grid').querySelector(`[data-game="${id}"]`);
+  if (card) {
+    card.dataset.won = 'true';
+    card.querySelector('.game-sub').textContent = say('won', { charm: T(`charm-${charm}`) });
+  }
+  if (!isNew) return;
+  setStatus([['charm-won', { charm: T(`charm-${charm}`) }]]);
+  if (state.stage === 'larva') {
+    const typillar = art.makeTypillar(genes, { hat: true, scarf, charms: state.charms });
+    mouth = typillar.mouth;
+    setCreature(typillar.group, GROWTH[state.fed]);
+    squish();
+  } else if (state.stage === 'done') {
+    $('card-art').replaceChildren(art.butterflySvg(genes, { golden: state.golden, scarf, charms: state.charms, size: 150 }));
+    $('perch').querySelector('.perched')?.replaceChildren(art.butterflySvg(genes, { golden: state.golden, scarf, charms: state.charms, size: 70 }));
+  }
+}
+
 function applyLang(lang) {
   state.lang = LANGS.includes(lang) ? lang : 'en';
   root.lang = state.lang;
@@ -157,6 +240,7 @@ function applyLang(lang) {
   renderAction();
   renderNote();
   renderCard();
+  renderGames();
   if (state.status) setStatus(state.status);
 }
 
@@ -282,7 +366,7 @@ async function hatch() {
     await wait(750);
     spillLetters();
   }
-  const typillar = art.makeTypillar(genes, { hat: true, scarf });
+  const typillar = art.makeTypillar(genes, { hat: true, scarf, charms: state.charms });
   mouth = typillar.mouth;
   setCreature(typillar.group, GROWTH[0], 'pop-in');
   props.replaceChildren(art.el('g', { transform: 'translate(-112 6) scale(.5)' }, art.makeShellBottom(genes)));
@@ -292,6 +376,8 @@ async function hatch() {
   renderAction();
   renderNote();
   setStatus([['st-hatched', { name: genes.nickname }]]);
+  state.gamesOn = true;
+  renderGames();
 }
 
 async function feed() {
@@ -336,7 +422,7 @@ async function metamorphosis() {
 
   state.golden = state.night;
   state.stage = 'butterfly';
-  setCreature(art.el('g', { transform: 'translate(0 -86)' }, art.makeButterfly(genes, { golden: state.golden, scarf })), 1, 'pop-in');
+  setCreature(art.el('g', { transform: 'translate(0 -86)' }, art.makeButterfly(genes, { golden: state.golden, scarf, charms: state.charms })), 1, 'pop-in');
   renderNote();
   sound.tune(genes.melody, 0.16);
   await wait(calm() ? 400 : 1200);
@@ -355,7 +441,7 @@ async function flyHome() {
   const perched = document.createElement('span');
   perched.className = 'perched';
   perched.setAttribute('aria-hidden', 'true');
-  perched.append(art.butterflySvg(genes, { golden: state.golden, scarf, size: 70 }));
+  perched.append(art.butterflySvg(genes, { golden: state.golden, scarf, charms: state.charms, size: 70 }));
 
   if (calm() || typeof document.body.animate !== 'function') {
     perch.append(perched);
@@ -376,7 +462,7 @@ async function flyHome() {
   flyer.setAttribute('aria-hidden', 'true');
   flyer.style.width = `${to.width}px`;
   flyer.style.height = `${to.height}px`;
-  flyer.append(art.butterflySvg(genes, { golden: state.golden, scarf, size: 70 }));
+  flyer.append(art.butterflySvg(genes, { golden: state.golden, scarf, charms: state.charms, size: 70 }));
   document.body.append(flyer);
   setCreature(art.makeCocoon(genes, { open: true }), 0.75);
 
@@ -405,7 +491,7 @@ function finish() {
   state.stage = 'done';
   state.busy = false;
   state.finishedAt = Date.now();
-  $('card-art').replaceChildren(art.butterflySvg(genes, { golden: state.golden, scarf, size: 150 }));
+  $('card-art').replaceChildren(art.butterflySvg(genes, { golden: state.golden, scarf, charms: state.charms, size: 150 }));
   renderAction();
   renderNote();
   renderCard();
@@ -492,7 +578,7 @@ async function savePicture() {
     roundRect(c, 82, 82, size - 164, size - 164, 36);
     c.stroke();
     c.setLineDash([]);
-    const img = await svgImage(art.butterflySvg(genes, { golden: gold, scarf, size: 560 }));
+    const img = await svgImage(art.butterflySvg(genes, { golden: gold, scarf, charms: state.charms, size: 560 }));
     c.drawImage(img, (size - 560) / 2, 150, 560, Math.round((560 * 134) / 168));
     const font = getComputedStyle(document.body).fontFamily;
     c.fillStyle = ink;

@@ -300,7 +300,8 @@ function shellHat(genes) {
  * The typillar: one round felt segment per word of the address, plus a head.
  * Returns the group and where its mouth is (for leaves).
  */
-export function makeTypillar(genes, { hat = true, scarf = null } = {}) {
+export function makeTypillar(genes, { hat = true, scarf = null, charms = null } = {}) {
+  const has = (c) => Boolean(charms && charms.has(c));
   const { body, second, accent } = genes.colors;
   const n = genes.shown.length;
   const R = 19;
@@ -353,7 +354,11 @@ export function makeTypillar(genes, { hat = true, scarf = null } = {}) {
     face()
   ]);
   if (scarf && scarf.length >= 2) bob.append(makeScarf(scarf, -20, 13, 34, 9, true));
-  if (hat) bob.append(shellHat(genes));
+  else if (has('scarf')) bob.append(makeScarf([accent.base, INK.cream, INK.coral], -20, 13, 34, 9, true));
+  if (has('hat')) bob.append(el('g', { transform: 'translate(0 -19)' }, feltHat()));
+  else if (hat && !has('crown')) bob.append(shellHat(genes));
+  if (has('crown')) bob.append(el('g', { transform: `translate(0 ${has('hat') ? -37 : -21})` }, crownCharm()));
+  if (has('lantern')) bob.append(el('g', { transform: 'translate(21 -37)' }, lanternCharm()));
   headGroup.append(bob);
   g.append(headGroup);
   return { group: g, mouth: { x: head.x + HR + 4, y: head.y + 10 } };
@@ -417,7 +422,8 @@ const HIND = 'M3 2C28 0 48 14 42 33C36 50 14 44 3 12Z';
 const HIND_TAIL = 'M3 2C26 0 44 10 42 28C41 36 37 40 33 42L37 60C31 58 27 51 27 45C17 47 8 36 3 12Z';
 
 /** A butterfly whose wings come from the same address as its typillar. Origin = body centre. */
-export function makeButterfly(genes, { golden = false, scarf = null } = {}) {
+export function makeButterfly(genes, { golden = false, scarf = null, charms = null } = {}) {
+  const has = (c) => Boolean(charms && charms.has(c));
   const { body, second, accent } = genes.colors;
   const { fore, hind, tail, eyespots } = genes.wings;
   const stitch = golden ? '#F2C14E' : 'rgba(255,246,229,.92)';
@@ -448,10 +454,43 @@ export function makeButterfly(genes, { golden = false, scarf = null } = {}) {
     face({ eyes: [-3.4, 3.4], eyeY: -14, eyeRx: 2.7, eyeRy: 3.1, pupil: 1.7, cheeks: [[-6, -9], [6, -9]], cheek: [2, 1.4], mouth: 'M-1.6 -9.4q1.6 1.8 3.2 0', line: 1.1 })
   );
   if (scarf && scarf.length >= 2) g.append(makeScarf(scarf, -8, -5.5, 16, 5, false));
+  else if (has('scarf')) g.append(makeScarf([accent.base, INK.cream, INK.coral], -8, -5.5, 16, 5, false));
+  if (has('hat')) g.append(el('g', { transform: 'translate(0 -21) scale(.55)' }, feltHat()));
+  if (has('crown')) g.append(el('g', { transform: `translate(0 ${has('hat') ? -30 : -21}) scale(.55)` }, crownCharm()));
+  if (has('lantern')) g.append(el('g', { transform: 'translate(0 24) scale(.8)' }, lanternCharm()));
   if (golden) {
     [[-44, -44, 4], [46, -40, 3], [-34, 40, 3], [40, 44, 4]].forEach(([x, y, r]) => g.append(el('path', { class: 'twinkle', d: sparkPath(x, y, r), fill: INK.butter, stroke: '#C9962D', 'stroke-width': 0.6 })));
   }
   return g;
+}
+
+/* Charms won in the mini games. Each is drawn at its own origin. */
+function feltHat() {
+  return el('g', { class: 'charm' }, [
+    el('path', { d: 'M-10 -1V-13Q-10 -18 -5 -18H5Q10 -18 10 -13V-1Z', fill: INK.plum, stroke: '#24132A', 'stroke-width': 1.4 }),
+    el('rect', { x: -10, y: -7, width: 20, height: 4, fill: INK.coral }),
+    el('ellipse', { rx: 17, ry: 4.2, fill: INK.plum, stroke: '#24132A', 'stroke-width': 1.4 }),
+    el('circle', { cx: 6, cy: -5, r: 2.6, fill: INK.butter, stroke: INK.plum, 'stroke-width': 0.8 })
+  ]);
+}
+
+function crownCharm() {
+  return el('g', { class: 'charm' }, [
+    el('path', { d: 'M-11 0L-12 -12L-5 -6L0 -15L5 -6L12 -12L11 0Z', fill: INK.butter, stroke: '#B8892A', 'stroke-width': 1.6, 'stroke-linejoin': 'round' }),
+    el('circle', { cx: -12, cy: -12, r: 1.9, fill: INK.coral }),
+    el('circle', { cx: 0, cy: -15, r: 1.9, fill: INK.coral }),
+    el('circle', { cx: 12, cy: -12, r: 1.9, fill: INK.coral })
+  ]);
+}
+
+function lanternCharm() {
+  return el('g', { class: 'charm' }, [
+    el('path', { d: 'M0 0V7', stroke: INK.plum, 'stroke-width': 1.4 }),
+    el('circle', { cy: 15, r: 11, fill: INK.butter, opacity: 0.35 }),
+    el('rect', { x: -6, y: 7, width: 12, height: 15, rx: 5, fill: INK.coral, stroke: INK.plum, 'stroke-width': 1.4 }),
+    el('path', { d: 'M-6 11H6M-6 18H6', stroke: INK.butter, 'stroke-width': 1.2 }),
+    el('rect', { x: -4, y: 5, width: 8, height: 3, fill: INK.plum })
+  ]);
 }
 
 /** A standalone butterfly SVG (perch, card, PNG export, home page). */

@@ -124,16 +124,7 @@ html.night .sound { background: rgba(255, 246, 229, .1); }
 }
 
 /* ---------- 404 layout ---------- */
-.layout {
-  max-width: 1180px; margin: 0 auto;
-  padding: 6px clamp(14px, 4vw, 36px) 28px;
-  display: grid; gap: clamp(18px, 3vw, 34px);
-  grid-template-columns: minmax(0, 1fr);
-}
-@media (min-width: 920px) {
-  .layout { grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); align-items: start; }
-  .miss { position: sticky; top: 16px; }
-}
+.layout { max-width: 760px; margin: 0 auto; padding: 18px clamp(14px, 4vw, 32px) 24px; }
 
 .eyebrow {
   margin: 0 0 6px; font-size: .85rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
@@ -333,3 +324,132 @@ html.night #creature, html.night .flock { filter: drop-shadow(0 0 6px rgba(255, 
     scroll-behavior: auto !important;
   }
 }
+
+
+/* ---------- clean layout: the bar always shows what broke and the way out ---------- */
+.bar { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 2px dashed var(--stitch); transition: background-color .6s ease; }
+.bar-in { max-width: 980px; margin: 0 auto; padding: 14px clamp(12px, 4vw, 32px) 12px; display: flex; align-items: center; gap: 12px; }
+.bar-logo { flex: none; border-radius: 10px; }
+.bar h1 { flex: 1 1 auto; margin: 0; font-size: clamp(1.1rem, 3.8vw, 1.8rem); line-height: 1.12; letter-spacing: -.01em; }
+.bar .perch { flex: none; }
+.bar .btn-home { min-height: 52px; padding: 10px 20px; font-size: 1.05rem; white-space: nowrap; }
+.bar .perched { right: -10px; top: -15px; width: 46px; height: 37px; }
+.ico { width: 22px; height: 22px; flex: none; }
+.lede { font-weight: 600; margin: 0 0 10px; }
+.ways { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 4px 0 6px; }
+.chip-btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 18px;
+  border-radius: 999px; border: 2px solid var(--ink); background: var(--card); color: var(--ink);
+  font: inherit; font-weight: 800; cursor: pointer;
+}
+.chip-btn[hidden] { display: none; }
+.nursery { margin-top: 22px; }
+.nursery-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; margin: 0 0 12px; }
+.nursery-head h2 { margin: 0; font-size: 1.2rem; }
+.controls { justify-content: center; margin: 20px 0 8px; }
+.btn-act { min-height: 62px; font-size: 1.25rem; padding: 14px 32px; }
+.btn-act .badge {
+  display: inline-grid; place-items: center; min-width: 30px; height: 30px; padding: 0 8px; border-radius: 999px;
+  background: var(--plum); color: var(--cream); font-size: 1rem;
+}
+.status { text-align: center; flex-basis: 100%; }
+.foot .rooms { margin: 0 0 6px; }
+
+/* ---------- game cards ---------- */
+.games { margin: 22px 0 6px; }
+.games[hidden] { display: none; }
+.games h2 { font-size: 1.15rem; margin: 0 0 12px; text-align: center; }
+.game-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 700px) { .game-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.game-card {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  min-height: 124px; padding: 14px 10px; border-radius: 22px; cursor: pointer; text-align: center;
+  border: 2px dashed var(--stitch); background: var(--card); color: var(--ink); box-shadow: var(--shadow);
+  font: inherit; font-weight: 800; transition: transform .15s ease;
+}
+.game-card:hover { transform: translateY(-2px); }
+.game-card[data-won="true"] { border: 3px solid var(--leaf); }
+html.night .game-card[data-won="true"] { border-color: var(--butter); }
+.game-ico { width: 40px; height: 40px; }
+.game-name { font-size: 1.05rem; }
+.game-sub { font-size: .9rem; font-weight: 700; }
+
+/* ---------- game dialog ---------- */
+.game-dlg {
+  width: min(540px, calc(100vw - 16px)); max-height: calc(100dvh - 16px); padding: 0; border: 0; border-radius: 24px;
+  background: var(--card); color: var(--ink); box-shadow: 0 24px 60px rgba(0, 0, 0, .35); overflow: auto;
+}
+.game-dlg::backdrop { background: rgba(43, 24, 48, .6); }
+.game-in { padding: 16px clamp(14px, 4vw, 26px) 22px; }
+.game-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.game-head h2 { margin: 0; font-size: 1.35rem; }
+.game-close {
+  display: grid; place-items: center; width: 52px; height: 52px; flex: none; border-radius: 50%;
+  border: 2px solid var(--ink); background: var(--card); color: var(--ink); cursor: pointer;
+}
+.game-tip { margin: 4px 0 14px; font-weight: 700; }
+.game-status { min-height: 1.6em; margin: 14px 0 0; font-weight: 800; text-align: center; }
+
+.maze {
+  display: grid; grid-template-columns: repeat(5, 1fr); width: min(100%, 300px); aspect-ratio: 1; margin: 0 auto;
+  background: #EAF6E4; border: 4px solid var(--plum); border-radius: 12px; touch-action: manipulation;
+}
+.maze .cell { display: grid; place-items: center; border: 0 solid var(--plum); cursor: pointer; }
+.maze .cell.n { border-top-width: 3px; }
+.maze .cell.e { border-right-width: 3px; }
+.maze .cell.s { border-bottom-width: 3px; }
+.maze .cell.w { border-left-width: 3px; }
+.maze .cell svg { width: 78%; height: 78%; }
+.maze.bump { animation: shake .3s linear 1; }
+.pad { display: grid; grid-template-columns: repeat(3, 80px); grid-template-areas: ". n ." "w s e"; gap: 8px; justify-content: center; margin: 14px 0 0; }
+.pad button {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 60px;
+  border-radius: 16px; border: 2px solid var(--ink); background: var(--card); color: var(--ink); font: inherit; font-size: .85rem; font-weight: 800; cursor: pointer;
+}
+.pad .pad-n { grid-area: n; } .pad .pad-w { grid-area: w; } .pad .pad-s { grid-area: s; } .pad .pad-e { grid-area: e; }
+
+.mini { display: block; width: 100%; height: 64px; margin: 0 0 8px; }
+.word { display: flex; justify-content: center; gap: 8px; margin: 0 0 16px; }
+.slot {
+  display: grid; place-items: center; width: 42px; height: 50px; border-bottom: 4px solid var(--ink);
+  font-size: 1.7rem; font-weight: 900; opacity: .3;
+}
+.slot.got { opacity: 1; color: var(--leaf); }
+html.night .slot.got { color: var(--butter); }
+.leaves { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.leaf-btn {
+  width: 66px; height: 58px; border-radius: 60% 12% 60% 12%; border: 2px solid var(--leaf); background: #A8D58F;
+  color: var(--plum); font: inherit; font-size: 1.5rem; font-weight: 900; cursor: pointer;
+}
+.leaf-btn[aria-disabled="true"] { opacity: .35; cursor: default; }
+
+.pairs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.pair-card {
+  display: grid; place-items: center; aspect-ratio: 1; padding: 4px; border-radius: 16px; cursor: pointer;
+  border: 2px solid var(--plum); background: var(--plum) radial-gradient(circle, rgba(255, 209, 102, .45) 2px, transparent 3px) 0 0 / 14px 14px;
+}
+.pair-card[data-state="up"] { background: #FFFDF7; }
+.pair-card[data-state="done"] { background: #E3F2DA; border: 3px solid var(--leaf); }
+.pair-card svg { width: 100%; height: 100%; }
+
+.flowers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.flower-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 108px; padding: 10px;
+  border-radius: 20px; border: 2px solid var(--ink); background: var(--card); color: var(--ink);
+  font: inherit; font-weight: 800; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease;
+}
+.flower-btn svg { width: 56px; height: 56px; }
+.flower-btn.lit { box-shadow: 0 0 0 6px var(--butter), 0 0 26px var(--butter); background: #FFF3C4; color: var(--plum); transform: scale(1.04); }
+.again-row { display: flex; justify-content: center; margin-top: 12px; }
+
+@media (max-width: 420px) {
+  .bar-in { gap: 8px; padding-left: 10px; padding-right: 10px; }
+  .bar-logo { display: none; }
+  .bar .perch { width: auto; }
+  .bar .btn-home { width: auto; min-height: 48px; padding: 8px 12px; font-size: .95rem; gap: 6px; }
+  .bar .btn-home .ico { width: 20px; height: 20px; }
+  .btn-act { width: 100%; }
+  .pad { grid-template-columns: repeat(3, 72px); }
+}
+.game-sub { display: block; }
+.game-sub::first-letter { text-transform: uppercase; }
